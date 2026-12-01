@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/* ───── Design tokens ─────
+   Every colour, size, radius, shadow and duration used by components is defined here. */
+@theme {
+  --color-*: initial;
+  --color-sand: #e6d9c8;
+  --color-cream: #f6f0e6;
+  --color-paper: #fdfaf5;
+  --color-espresso: #3b2418;
+  --color-espresso-deep: #29180f;
+  --color-terracotta: #b5603e; /* marks, stars, focus: non-text only on light grounds */
+  --color-terracotta-ink: #8c4128; /* terracotta that passes AA as text on cream and sand */
+  --color-terracotta-light: #e0977a; /* the same accent on teal, espresso and photography */
+  --color-teal: #1f3a4a;
+  --color-ink: #1a1411;
+  --color-ink-soft: #55463c; /* secondary text, AA on cream and sand */
+  --color-line: #d5c5b0;
+  --color-control: #877463; /* form borders: 3:1 against cream */
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-instrument), "Times New Roman", serif;
+
+  /* Type scale */
+  --text-*: initial;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-title: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-title--line-height: 1.15;
+  --text-heading: clamp(2.125rem, 1.55rem + 2.4vw, 3.5rem);
+  --text-heading--line-height: 1.08;
+  --text-display: clamp(2.375rem, 1.35rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-hero: clamp(1.875rem, 0.2rem + 7.4vw, 4.75rem); /* keeps the home headline to two lines */
+  --text-hero--line-height: 1.08;
+  --text-quote: clamp(1.625rem, 1.15rem + 2vw, 2.875rem);
+  --text-quote--line-height: 1.15;
+
+  /* Spacing: 4px base (Tailwind multiplies it), used on an 8px rhythm. */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.25rem, 0.25rem + 4vw, 4rem);
+  --spacing-section: clamp(5rem, 2rem + 9vw, 10rem);
+  --spacing-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  --spacing-tap: 2.75rem;
+  --spacing-bar: 4.5rem;
+
+  --container-page: 80rem;
+  --container-prose: 36rem; /* about 65 characters at body size */
+  --container-narrow: 28rem;
+  /* Line lengths for headings and pull quotes */
+  --container-title-xs: 10ch;
+  --container-title-sm: 13ch;
+  --container-title-md: 18ch;
+  --container-title-lg: 22ch;
+  --container-quote: 29ch;
+  --container-statement: 42ch;
+
+  /* Photo crops: the only ratios used on the site */
+  --aspect-photo: 4 / 3;
+  --aspect-portrait: 4 / 5;
+  --aspect-landscape: 3 / 2;
+  --aspect-wide: 16 / 9;
+  --aspect-cinema: 21 / 9;
+
+  /* Fixed block sizes */
+  --spacing-tile: 34rem;
+  --spacing-tile-sm: 30rem;
+  --spacing-band: 34rem;
+  --spacing-step: 17rem;
+
+  --radius-*: initial;
+  --radius-field: 0.625rem;
+  --radius-media: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-lift: 0 1.5rem 3rem -1.25rem rgb(26 20 17 / 0.35);
+  --shadow-bar: 0 -0.5rem 1.5rem -0.75rem rgb(26 20 17 / 0.25);
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --duration-quick: 180ms;
+  --duration-medium: 240ms;
+  --height-hero-min: 38rem;
+  --height-hero-max: 64rem;
+  --height-page-hero: min(48rem, 92svh);
+  --height-photo-band: min(44rem, 88svh);
+  --height-message: 70svh;
+  --space-hero-top: max(6.5rem, 15svh);
+  /* Photo scrims */
+  --scrim-hero: linear-gradient(
+    to bottom,
+    rgb(26 20 17 / 0.66) 0%,
+    rgb(26 20 17 / 0.46) 24%,
+    rgb(26 20 17 / 0.49) 58%,
+    rgb(26 20 17 / 0.12) 76%,
+    rgb(26 20 17 / 0.8) 100%
+  );
+  --scrim-caption: linear-gradient(to top, rgb(26 20 17 / 0.9) 0%, rgb(26 20 17 / 0.62) 40%, rgb(26 20 17 / 0) 74%);
+  --scrim-band: linear-gradient(to top, rgb(26 20 17 / 0.88) 0%, rgb(26 20 17 / 0.7) 46%, rgb(26 20 17 / 0.5) 66%, rgb(26 20 17 / 0.16) 100%);
+  --scrim-top: linear-gradient(to bottom, rgb(26 20 17 / 0.76) 0%, rgb(26 20 17 / 0.58) 48%, rgb(26 20 17 / 0) 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 450;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  h1, h2 { line-height: 1.08; }
+  h3, h4 { line-height: 1.15; }
+  p { text-wrap: pretty; }
+  /* The signature: one italic serif word inside a heading. */
+  h1 em, h2 em {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    font-size: 1.11em;
+    line-height: 0.9;
+    padding-right: 0.04em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible { outline-color: var(--color-terracotta-light); }
+  ::selection {
+    background: var(--color-espresso);
+    color: var(--color-cream);
+  }
+  [id] { scroll-margin-top: 2rem; }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    min-height: var(--spacing-tap);
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    text-align: center;
+    transition:
+      background-color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out),
+      transform var(--duration-quick) var(--ease-out);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-espresso); color: var(--color-cream); }
+  .btn-primary:hover { background: var(--color-espresso-deep); }
+  .btn-light { background: var(--color-white); color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-sand); }
+  .btn-outline { border-color: currentColor; }
+  .btn-outline:hover { background: rgb(135 116 99 / 0.2); }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-terracotta);
+    transition: text-decoration-thickness var(--duration-quick) var(--ease-out);
+  }
+  .link:hover { text-decoration-thickness: 3px; }
+  .link:active { color: var(--color-terracotta-ink); }
+  .link-block {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-tap);
+    font-weight: 500;
+  }
+  .on-dark .link:active { color: var(--color-terracotta-light); }
+
+  .field {
+    width: 100%;
+    min-height: calc(var(--spacing) * 12);
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+    border: 1px solid var(--color-control);
+    border-radius: var(--radius-field);
+    background: var(--color-paper);
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color var(--duration-quick) var(--ease-out);
+  }
+  .field:hover { border-color: var(--color-espresso); }
+  .field[aria-invalid="true"] { border: 2px solid var(--color-terracotta-ink); }
+
+  /* Scroll reveal: content is only hidden once JS is running and can bring it back. */
+  .reveal {
+    transition:
+      opacity var(--duration-medium) var(--ease-out),
+      transform var(--duration-medium) var(--ease-out);
+  }
+  .reveal[data-state="hidden"] {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .reveal[data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}
